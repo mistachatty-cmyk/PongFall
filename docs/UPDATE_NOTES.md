@@ -1,3 +1,7 @@
+## 2026-11-29: release approval standard
+
+Policy-only rollout; runtime unchanged and not deployed. [Full handoff](chat-handoffs/2026-11-29-deployment-approval.md).
+
 # 2026-10-27 — Arcade card
 
 - [Silent real-engine GSix arcade preview](chat-handoffs/2026-10-27-arcade-card.md): dedicated embed view, quality caps, host readiness; build and 83 tests pass.

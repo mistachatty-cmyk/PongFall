@@ -1,0 +1,3 @@
+# Deployment approval rollout -2026-11-29
+
+Codex, at Eric's request: add the shared release approval rule and agent entry reminders, disable automatic Git hosting and hold publishing until explicit confirmation for a finished batch. Original game source, physics, art and frozen releases are unchanged. Inspect AGENTS.md, CLAUDE.md, DEPLOYMENT_POLICY.md and vercel.json. Policy/JSON/preservation and remote readback checks are performed; no game release or runtime test claim. Next: build normally, prepare grouped update notes, then ask Eric to confirm before any deployment. No unresolved product change in this handoff.

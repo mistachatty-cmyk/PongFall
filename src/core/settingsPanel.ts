@@ -51,6 +51,7 @@ export function createSettingsPanel(d: PanelDeps): SettingsPanel {
     <div style="${SECTION}">Graphics</div>
     <label style="${ROW}"><span>Fog</span>${sel('fog', opt('high', 'High (shader)') + opt('low', 'Low') + opt('off', 'Off'))}</label>
     ${chk('reduceMotion', 'Reduce motion')}
+    ${chk('playZoom', 'Pinch zoom during play')}
     <div style="${SECTION}">Lens <span data-k="lensnote" style="text-transform:none;letter-spacing:0;font-weight:400"></span></div>
     <label style="${ROW}"><span>Filter</span>${sel('lens', LENSES.map(l => opt(l.id, l.label)).join(''))}</label>
     <label style="${ROW}"><span>Hue shift</span><input data-k="hue" type="range" min="0" max="359" style="width:120px"></label>
@@ -79,6 +80,7 @@ export function createSettingsPanel(d: PanelDeps): SettingsPanel {
     q<HTMLInputElement>('mute').checked = d.audio.isMuted()
     q<HTMLSelectElement>('fog').value = s.fog
     q<HTMLInputElement>('reduceMotion').checked = s.reduceMotion
+    q<HTMLInputElement>('playZoom').checked = s.playZoom
     q<HTMLInputElement>('hints').checked = s.hints
     q<HTMLInputElement>('gauge').checked = s.gauge
     q<HTMLSelectElement>('buttons').value = s.buttons
@@ -105,7 +107,7 @@ export function createSettingsPanel(d: PanelDeps): SettingsPanel {
   q<HTMLInputElement>('mus').oninput = () => d.audio.setBus('mus', Number(q<HTMLInputElement>('mus').value) / 100)
   q<HTMLInputElement>('amb').oninput = () => d.audio.setBus('amb', Number(q<HTMLInputElement>('amb').value) / 100)
   q<HTMLInputElement>('mute').onchange = () => d.audio.setMuted(q<HTMLInputElement>('mute').checked)
-  for (const k of ['reduceMotion', 'hints', 'gauge', 'leftHanded'] as const) q<HTMLInputElement>(k).onchange = () => d.set({ [k]: q<HTMLInputElement>(k).checked } as Partial<Settings>, false)
+  for (const k of ['reduceMotion', 'playZoom', 'hints', 'gauge', 'leftHanded'] as const) q<HTMLInputElement>(k).onchange = () => d.set({ [k]: q<HTMLInputElement>(k).checked } as Partial<Settings>, false)
   q<HTMLButtonElement>('reset').onclick = () => { d.reset(); d.audio.setVolume(0.7); d.audio.setBus('sfx', 1); d.audio.setBus('amb', 0.8); d.audio.setBus('mus', 0.6); d.audio.setMuted(false); sync() }
   q<HTMLButtonElement>('close').onclick = () => setOpen(false)
   btn.onclick = () => setOpen(!open)

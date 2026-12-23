@@ -62,14 +62,16 @@ const saveSettings = (s: Settings) => { try { localStorage.setItem(SETTINGS_KEY,
 export function createPongFall(el: HTMLElement, opts: PongFallOptions = {}): PongFallHandle {
   const canvas = document.createElement('canvas')
   canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:none'
-  // Play keeps every finger for the paddle; a player who is zoomed in can still pinch back out.
-  window.visualViewport?.addEventListener('resize', () => { canvas.style.touchAction = window.visualViewport!.scale > 1.01 ? 'pinch-zoom' : 'none' })
+  // Play keeps every finger for the paddle unless the player turns zoom on; anyone already zoomed in can pinch back out.
+  const applyZoom = () => { canvas.style.touchAction = S.playZoom || (window.visualViewport?.scale ?? 1) > 1.01 ? 'pinch-zoom' : 'none' }
+  window.visualViewport?.addEventListener('resize', applyZoom)
   el.appendChild(canvas)
   const ctx = canvas.getContext('2d')!
   const host = opts.host ?? {}
   const cam = newCamera()
   cam.zoom = 0.5
   const S: Settings = loadSettings()
+  applyZoom()
   // options given by the embedding page / URL win until the player changes that setting in the panel
   if (opts.mode && opts.mode in MODES) S.mode = opts.mode
   if (opts.difficulty && opts.difficulty in DIFFICULTIES) S.difficulty = opts.difficulty
@@ -286,13 +288,13 @@ export function createPongFall(el: HTMLElement, opts: PongFallOptions = {}): Pon
         if ('timeLimit' in patch) locked.timeLimit = false
         if (patch.reduceMotion !== undefined) fx.reduce = S.reduceMotion
         if (patch.fog !== undefined) { fx.fogMode = S.fog; if (S.fog === 'high' && !fx.fog) fx.fog = createFogGL(); if (S.fog !== 'high') { fx.fog?.destroy(); fx.fog = null } }
-        saveSettings(S)
+        saveSettings(S); applyZoom()
         applyLens()
         if (restart) { handle.reset(); if (panelUI?.isOpen()) { paused = true } }
         applyButtons()
       },
       lensUnlocked: isLensUnlocked,
-      reset() { Object.assign(S, defaultSettings(osReduce())); fx.reduce = S.reduceMotion; fx.fogMode = S.fog; if (!fx.fog) fx.fog = createFogGL(); saveSettings(S); applyLens(); handle.reset(); paused = true; applyButtons() },
+      reset() { Object.assign(S, defaultSettings(osReduce())); fx.reduce = S.reduceMotion; fx.fogMode = S.fog; if (!fx.fog) fx.fog = createFogGL(); saveSettings(S); applyLens(); applyZoom(); handle.reset(); paused = true; applyButtons() },
       onOpen() { if (!paused) { paused = true; pausedByPanel = true } },
       onClose() { if (pausedByPanel) { pausedByPanel = false; handle.resume() } },
     })

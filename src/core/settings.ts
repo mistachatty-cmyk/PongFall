@@ -18,6 +18,7 @@ export interface Settings {
   gauge: boolean            // the wind gauge
   buttons: 'show' | 'hide'  // on-screen THRUST and POWER
   leftHanded: boolean       // swap the on-screen buttons
+  playZoom: boolean         // allow two-finger zoom over the arena during play
   lens: string              // colour lens id (unlocked by the first win)
   hue: number               // hue shift in degrees, 0-359
   keys: KeyMap              // keyboard bindings
@@ -26,7 +27,7 @@ export interface Settings {
 export const SETTINGS_KEY = 'pongfall.settings'
 
 export function defaultSettings(reduceMotion = false): Settings {
-  return { difficulty: 'chill', mode: 'classic', arenas: 3, target: 0, timeLimit: 0, reduceMotion, fog: 'high', hints: true, gauge: true, buttons: 'show', leftHanded: false, lens: 'none', hue: 0, keys: { ...DEFAULT_KEYS } }
+  return { difficulty: 'chill', mode: 'classic', arenas: 3, target: 0, timeLimit: 0, reduceMotion, fog: 'high', hints: true, gauge: true, buttons: 'show', leftHanded: false, playZoom: false, lens: 'none', hue: 0, keys: { ...DEFAULT_KEYS } }
 }
 
 const pick = <T,>(v: unknown, allowed: readonly T[], d: T): T => (allowed as readonly unknown[]).includes(v) ? (v as T) : d
@@ -46,6 +47,7 @@ export function sanitizeSettings(raw: unknown, valid: { modes: string[]; difficu
     gauge: typeof r.gauge === 'boolean' ? r.gauge : d.gauge,
     buttons: pick(r.buttons, ['show', 'hide'] as const, d.buttons),
     leftHanded: typeof r.leftHanded === 'boolean' ? r.leftHanded : d.leftHanded,
+    playZoom: typeof r.playZoom === 'boolean' ? r.playZoom : d.playZoom,
     lens: pick(r.lens, LENS_IDS, d.lens),
     hue: clampHue(r.hue),
     keys: sanitizeKeys(r.keys),

@@ -12,7 +12,8 @@
       "title": "Clear menu",
       "body": [
         "The links at the bottom of the menu no longer sit on top of buttons or text; the menu scrolls on small screens.",
-        "You can pinch to zoom on the menu."
+        "You can pinch to zoom on the menu.",
+        "Settings has a new switch, Pinch zoom during play, if you want to zoom the arena too."
       ]
     },
     {

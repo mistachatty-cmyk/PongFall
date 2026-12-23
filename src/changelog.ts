@@ -21,6 +21,6 @@ export const CHANGELOG: ChangelogEntry[] = [
   { version: '0.8.3', title: 'Eyes on the cursor', notes: ['The main menu eye now tracks the cursor across the full eye and responds more directly.'] },
   { version: '0.8.4', title: 'Arcade simulation', notes: ['GSix arcade cards can show a silent match using the real game engine, with no menus, saved results or rewards.'] },
   { version: '0.8.5', title: 'Lok standards', notes: ['Controller play and menus, full screen button, vibration with its own settings, studio intros, photosensitivity notice, crash reports you can copy, drawn icons in place of emoji, and Lok credit links.'] },
-  { version: '0.8.6', title: 'Clear menu', notes: ['The links at the bottom of the menu no longer sit on top of buttons or text; the menu scrolls on small screens.', 'You can pinch to zoom on the menu.'] },
+  { version: '0.8.6', title: 'Clear menu', notes: ['The links at the bottom of the menu no longer sit on top of buttons or text; the menu scrolls on small screens.', 'You can pinch to zoom on the menu.', 'Settings has a new switch, Pinch zoom during play, if you want to zoom the arena too.'] },
 ]
 export const CURRENT_VERSION = CHANGELOG[CHANGELOG.length - 1]!.version

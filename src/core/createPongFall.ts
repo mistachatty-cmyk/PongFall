@@ -62,6 +62,8 @@ const saveSettings = (s: Settings) => { try { localStorage.setItem(SETTINGS_KEY,
 export function createPongFall(el: HTMLElement, opts: PongFallOptions = {}): PongFallHandle {
   const canvas = document.createElement('canvas')
   canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:none'
+  // Play keeps every finger for the paddle; a player who is zoomed in can still pinch back out.
+  window.visualViewport?.addEventListener('resize', () => { canvas.style.touchAction = window.visualViewport!.scale > 1.01 ? 'pinch-zoom' : 'none' })
   el.appendChild(canvas)
   const ctx = canvas.getContext('2d')!
   const host = opts.host ?? {}

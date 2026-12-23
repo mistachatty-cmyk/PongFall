@@ -15,4 +15,4 @@ Against LOK_ACCESSIBILITY_BASELINE. First pass, headless browser only. Do not cl
 | Separate volumes | Unknown |
 | Settings saved | Unknown |
 | Translated | Not applicable yet: the app ships English only |
-| Pinch zoom allowed | Fail (pinch zoom is off to protect touch play) |
+| Pinch zoom allowed | Pass on menus (checked 2026-12-23 in a headless browser, not on a real phone); play stays locked unless already zoomed |

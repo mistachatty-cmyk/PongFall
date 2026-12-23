@@ -6,6 +6,16 @@
   "studio": "Kinetic Souls",
   "updates": [
     {
+      "number": 21,
+      "version": "0.8.6",
+      "kind": "update",
+      "title": "Clear menu",
+      "body": [
+        "The links at the bottom of the menu no longer sit on top of buttons or text; the menu scrolls on small screens.",
+        "You can pinch to zoom on the menu."
+      ]
+    },
+    {
       "number": 20,
       "version": "0.8.5",
       "kind": "update",

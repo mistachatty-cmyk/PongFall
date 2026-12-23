@@ -16,6 +16,7 @@ import { createAudio } from '../audio/engine'
 import { createMusicPlayer } from '../audio/musicPlayer'
 import { createMusicPanel } from './musicPanel'
 import { cueForEvent } from '../audio/cues'
+import { feel, lokKit, padInput } from './lokKit'
 import type { Host } from '../host/host'
 
 export interface PongFallOptions {
@@ -344,7 +345,7 @@ export function createPongFall(el: HTMLElement, opts: PongFallOptions = {}): Pon
     powerBtn.style.opacity = ps === 'locked' ? '0.35' : '1'
     powerBtn.style.borderColor = ps === 'ready' ? '#ffe08a' : ps === 'active' ? '#8affc1' : '#2a3446'
     powerBtn.style.boxShadow = ps === 'ready' ? '0 0 18px #ffe08a88' : 'none'
-    powerBtn.textContent = ps === 'locked' ? 'PINBALL 🔒' : ps === 'active' ? 'PINBALL ON' : ps === 'ready' ? 'PINBALL (E)' : `PINBALL ${world.tearsHeld}/${world.tune.tearsForPower}`
+    powerBtn.textContent = ps === 'locked' ? 'PINBALL LOCKED' : ps === 'active' ? 'PINBALL ON' : ps === 'ready' ? 'PINBALL (E)' : `PINBALL ${world.tearsHeld}/${world.tune.tearsForPower}`
     const showFlip = ps === 'active' && S.buttons === 'show' ? 'block' : 'none'
     flipUpBtn.style.display = showFlip; flipDownBtn.style.display = showFlip
     thrustBtn.style.opacity = thrustCharge(world, 0) > 0 ? '0.45' : '1'
@@ -377,7 +378,7 @@ export function createPongFall(el: HTMLElement, opts: PongFallOptions = {}): Pon
         acc -= FIXED_DT
       }
       const sc = world.sides[0].score + world.sides[1].score
-      if (sc !== lastScore) { lastScore = sc; emit('score', null) }
+      if (sc !== lastScore) { lastScore = sc; emit('score', null); if (sc) lokKit()?.announce(`Score ${world.sides[0].score} to ${world.sides[1].score}`) }
       if (world.status === 'over' && !reported) {
         reported = true
         result = getResult(world)
@@ -386,10 +387,11 @@ export function createPongFall(el: HTMLElement, opts: PongFallOptions = {}): Pon
       }
       feedFx(fx, world, frameEvents, dt, performance.now())
       if (world.powerUnlocked && !wasUnlocked) { wasUnlocked = true; host.onPowerUnlocked?.() }
-      for (const e of frameEvents) { const c = cueForEvent(e); if (c) audio.play(c.cue, c.level) }
+      for (const e of frameEvents) { const c = cueForEvent(e); if (c) { audio.play(c.cue, c.level); feel(c.cue) } }
       frameEvents.length = 0
     }
     syncButtons()
+    padInput(!paused && world.status === 'play', S.keys, onKeyDown, onKeyUp)
     audio.setAmbience(world.fallV, windAt(world), !paused && world.status === 'play')
     stepCamera(world, cam, cw, ch, dt)
     const nowMs = performance.now()

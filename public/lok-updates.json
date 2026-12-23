@@ -6,6 +6,15 @@
   "studio": "Kinetic Souls",
   "updates": [
     {
+      "number": 20,
+      "version": "0.8.5",
+      "kind": "update",
+      "title": "Lok standards",
+      "body": [
+        "Controller play and menus, full screen button, vibration with its own settings, studio intros, photosensitivity notice, crash reports you can copy, drawn icons in place of emoji, and Lok credit links."
+      ]
+    },
+    {
       "number": 19,
       "version": "0.8.4",
       "kind": "update",

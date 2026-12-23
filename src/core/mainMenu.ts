@@ -1,3 +1,4 @@
+import { glyph } from './glyph'
 import { MODES } from '../sim/data/modes'
 import { DIFFICULTIES, DIFFICULTY_ORDER } from '../sim/data/difficulty'
 import { ARENA_OPTIONS, SETTINGS_KEY, arenasLabel } from './settings'
@@ -63,14 +64,14 @@ export function showMainMenu(onPlay: (c: MenuChoice) => void, preset: Partial<Me
   panel.append(blurb, play)
   // quick multiplayer access
   const mp = document.createElement('div'); mp.className = 'pf-row'
-  const vs = document.createElement('button'); vs.textContent = '👥 Local 2-player'
+  const vs = document.createElement('button'); vs.innerHTML = glyph('swap') + ' Local 2-player'
   vs.onclick = () => { c.mode = 'versus'; repaint.forEach(p => p()); showBlurb() }
-  const online = document.createElement('button'); online.textContent = '🌐 Online (LOK) · soon'; online.disabled = true
+  const online = document.createElement('button'); online.innerHTML = glyph('ringDouble') + ' Online (LOK) · soon'; online.disabled = true
   online.title = 'Online matches need LOK services (sign-in, lobby, replay verification) - not live yet'
   mp.append(vs, online); panel.append(mp)
 
   const foot = document.createElement('div'); foot.className = 'pf-foot'
-  foot.innerHTML = 'A GSIX DESIGNS GAME · LOK ECOSYSTEM<a href="/rules.html">Rules</a><a href="#" data-lok-intro-replay>Replay intro</a><a href="https://itch.io/jam/trijam-393" target="_blank" rel="noopener">Made for Trijam 393</a>'
+  foot.innerHTML = '<a href="/rules.html">Rules</a><a href="https://itch.io/jam/trijam-393" target="_blank" rel="noopener">Made for Trijam 393</a><div data-lok-credits></div>'
   root.appendChild(foot)
   document.body.appendChild(root)
 

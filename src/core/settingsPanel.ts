@@ -1,3 +1,4 @@
+import { glyph } from './glyph'
 import { Settings, TARGET_OPTIONS, TIME_OPTIONS, ARENA_OPTIONS, targetLabel, timeLabel, arenasLabel, defaultSettings } from './settings'
 import { MODES } from '../sim/data/modes'
 import { DIFFICULTIES, DIFFICULTY_ORDER } from '../sim/data/difficulty'
@@ -23,7 +24,7 @@ const SEL = 'background:#101722;color:#cfe3ff;border:1px solid #2a3446;border-ra
 
 export function createSettingsPanel(d: PanelDeps): SettingsPanel {
   const btn = document.createElement('button')
-  btn.textContent = '⚙'; btn.setAttribute('aria-label', 'Settings'); btn.setAttribute('data-pf', 'settings')
+  btn.innerHTML = glyph('gear', 20); btn.setAttribute('aria-label', 'Settings'); btn.setAttribute('data-pf', 'settings')
   btn.style.cssText = 'position:absolute;right:12px;top:56px;width:36px;height:36px;border-radius:8px;border:1px solid #2a3446;background:rgba(16,21,31,.85);color:#cfe3ff;font-size:18px;cursor:pointer;z-index:6'
   const help = document.createElement('a')
   help.textContent = '?'; help.href = '/rules.html'; help.target = '_blank'; help.rel = 'noopener'
@@ -37,7 +38,7 @@ export function createSettingsPanel(d: PanelDeps): SettingsPanel {
   const chk = (k: string, label: string) => `<label style="${ROW}"><span>${label}</span><input data-k="${k}" type="checkbox"></label>`
   const rng = (k: string, label: string) => `<label style="${ROW}"><span>${label}</span><input data-k="${k}" type="range" min="0" max="100" style="width:120px"></label>`
   panel.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">Settings</b><button data-k="close" style="background:none;border:0;color:#7f8da3;font-size:18px;cursor:pointer" aria-label="Close settings">✕</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">Settings</b><button data-k="close" style="background:none;border:0;color:#7f8da3;font-size:18px;cursor:pointer" aria-label="Close settings">${glyph('cross', 14)}</button></div>
     <div style="${SECTION}">Game <span style="text-transform:none;letter-spacing:0;font-weight:400">(restarts the game)</span></div>
     <label style="${ROW}"><span>Difficulty</span>${sel('difficulty', DIFFICULTY_ORDER.map(id => opt(id, DIFFICULTIES[id]!.label)).join(''))}</label>
     <div data-k="blurb" style="color:#7f8da3;margin:-2px 0 6px"></div>

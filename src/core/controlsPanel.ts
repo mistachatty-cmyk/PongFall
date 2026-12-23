@@ -1,3 +1,4 @@
+import { glyph } from './glyph'
 import { ACTIONS, ACTION_LABELS, DEFAULT_KEYS, ActionId, KeyMap, keyLabel, rebind } from './controls'
 
 export interface ControlsPanelDeps {
@@ -15,7 +16,7 @@ const ROW = 'display:flex;justify-content:space-between;align-items:center;gap:1
 /** The keyboard switcher: press C (or the keyboard button) to open, click a key, press the new one. */
 export function createControlsPanel(d: ControlsPanelDeps): ControlsPanel {
   const btn = document.createElement('button')
-  btn.textContent = '⌨'; btn.setAttribute('aria-label', 'Keyboard controls (C)'); btn.setAttribute('data-pf', 'controls'); btn.title = 'Keyboard controls (C)'
+  btn.innerHTML = '<span style="font:800 9px system-ui">KEYS</span>'; btn.setAttribute('aria-label', 'Keyboard controls (C)'); btn.setAttribute('data-pf', 'controls'); btn.title = 'Keyboard controls (C)'
   btn.style.cssText = 'position:absolute;right:100px;top:56px;width:36px;height:36px;border-radius:8px;border:1px solid #2a3446;background:rgba(16,21,31,.85);color:#cfe3ff;font-size:18px;cursor:pointer;z-index:6'
   const panel = document.createElement('div')
   panel.setAttribute('data-pf', 'controls-panel')
@@ -27,7 +28,7 @@ export function createControlsPanel(d: ControlsPanelDeps): ControlsPanel {
     ids.map(a => `<div style="${ROW}"><span>${ACTION_LABELS[a]}</span><button data-a="${a}" style="${SEL}${listening === a ? ';border-color:#ffe08a;color:#ffe08a' : ''}">${listening === a ? 'press a key…' : keyLabel(keys[a])}</button></div>`).join('')
   function render() {
     const keys = d.get()
-    panel.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">Keyboard</b><button data-k="close" style="background:none;border:0;color:#7f8da3;font-size:18px;cursor:pointer" aria-label="Close">✕</button></div>
+    panel.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">Keyboard</b><button data-k="close" style="background:none;border:0;color:#7f8da3;font-size:18px;cursor:pointer" aria-label="Close">${glyph('cross', 14)}</button></div>
       <div style="color:#7f8da3;margin-top:4px">Click a key, then press its new key. Binding a key that is already used swaps the two. C, Z, R, M, P, Esc and the arrow keys are fixed.</div>
       ${group('Player 1', ACTIONS.filter(a => a.startsWith('p1')), keys)}
       ${group('Player 2 (versus modes)', ACTIONS.filter(a => a.startsWith('p2')), keys)}

@@ -1,3 +1,4 @@
+import { glyph } from './glyph'
 import type { MusicPlayer } from '../audio/musicPlayer'
 import type { AudioEngine } from '../audio/engine'
 
@@ -14,21 +15,25 @@ export function createMusicPanel(host: HTMLElement, music: MusicPlayer, audio: A
   let open = false
   function render() {
     const st = music.state()
-    btn.textContent = st.playing ? '♪' : '🔇'
+    btn.innerHTML = glyph('note', 20)
+    btn.setAttribute('aria-pressed', String(st.playing))
+    btn.style.textDecoration = st.playing ? 'none' : 'line-through'
+    // the universal Lok Music player lowers itself while this soundtrack plays
+    window.dispatchEvent(new CustomEvent('lok:duck', { detail: { on: st.playing } }))
     btn.style.opacity = st.playing ? '1' : '0.6'
     if (!open) return
     const items = music.items()
-    panel.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">Music</b><button data-k="close" style="background:none;border:0;color:#7f8da3;font-size:18px;cursor:pointer" aria-label="Close">✕</button></div>
+    panel.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">Music</b><button data-k="close" style="background:none;border:0;color:#7f8da3;font-size:18px;cursor:pointer" aria-label="Close">${glyph('cross', 14)}</button></div>
       <div style="margin:8px 0 2px;font-weight:600">${esc(st.title)}</div>
       <div style="color:#7f8da3;min-height:16px">${st.error ? esc(st.error) : st.playing ? 'Playing' : 'Paused'}</div>
       <div style="display:flex;gap:6px;align-items:center;margin:8px 0">
-        <button data-k="prev" style="${BTN}" aria-label="Previous track">⏮</button>
-        <button data-k="play" style="${BTN}" aria-label="${st.playing ? 'Pause' : 'Play'}">${st.playing ? '⏸' : '▶'}</button>
-        <button data-k="next" style="${BTN}" aria-label="Next track">⏭</button>
+        <button data-k="prev" style="${BTN}" aria-label="Previous track">Prev</button>
+        <button data-k="play" style="${BTN}" aria-label="${st.playing ? 'Pause' : 'Play'}">${st.playing ? 'Pause' : 'Play'}</button>
+        <button data-k="next" style="${BTN}" aria-label="Next track">Next</button>
         <input data-k="vol" type="range" min="0" max="100" value="${Math.round(audio.getBus('mus') * 100)}" style="flex:1" aria-label="Music volume">
       </div>
       <div style="margin:10px 0 4px;color:#7f8da3;font:700 11px system-ui;letter-spacing:.08em;text-transform:uppercase">Tracks${st.loading ? ' (loading 616 Survivor…)' : ''}</div>
-      ${items.map(t => `<button data-t="${esc(t.id)}" ${t.locked ? 'aria-disabled="true"' : ''} style="display:block;width:100%;text-align:left;margin:2px 0;${BTN};${t.id === st.current ? 'border-color:#8affc1;color:#d8ffe9' : ''}${t.locked ? ';opacity:.5;cursor:default' : ''}">${t.locked ? '🔒 ' : ''}${esc(t.title)}<br><span style="color:#7f8da3;font-size:11px">${esc(t.locked ? t.note ?? '' : t.artist ?? '')}</span></button>`).join('')}
+      ${items.map(t => `<button data-t="${esc(t.id)}" ${t.locked ? 'aria-disabled="true"' : ''} style="display:block;width:100%;text-align:left;margin:2px 0;${BTN};${t.id === st.current ? 'border-color:#8affc1;color:#d8ffe9' : ''}${t.locked ? ';opacity:.5;cursor:default' : ''}">${t.locked ? glyph('lock', 14) + ' ' : ''}${esc(t.title)}<br><span style="color:#7f8da3;font-size:11px">${esc(t.locked ? t.note ?? '' : t.artist ?? '')}</span></button>`).join('')}
       <div style="color:#7f8da3;margin-top:8px;font-size:11px">Game Jam Playlist by Trijam. 616 Survivor's Lokifed soundtrack is streamed from 616; gated tracks unlock there.</div>`
     const q = (k: string) => panel.querySelector(`[data-k="${k}"]`) as HTMLElement
     q('close').onclick = () => setOpen(false)

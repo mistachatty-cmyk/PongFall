@@ -202,7 +202,7 @@ export function renderWorld(ctx: CanvasRenderingContext2D, w: World, cam: Camera
   // power paddle state
   {
     const ps = powerState(w)
-    const label = ps === 'locked' ? `PINBALL: collect ${w.tune.tearsForPower} tears to unlock` : ps === 'charging' ? `PINBALL ${w.tearsHeld}/${w.tune.tearsForPower} tears` : ps === 'ready' ? 'PINBALL READY: press E / tap PINBALL' : w.assistOn ? 'SECOND WIND: flip with ↑ / ↓' : `PINBALL ${powerLeft(w).toFixed(1)}s · flip ↑ / ↓`
+    const label = ps === 'locked' ? `PINBALL: collect ${w.tune.tearsForPower} tears to unlock` : ps === 'charging' ? `PINBALL ${w.tearsHeld}/${w.tune.tearsForPower} tears` : ps === 'ready' ? 'PINBALL READY: press E / tap PINBALL' : w.assistOn ? 'SECOND WIND: flip with up / down' : `PINBALL ${powerLeft(w).toFixed(1)}s · flip up / down`
     ctx.textAlign = 'center'; ctx.font = '700 13px system-ui'
     ctx.fillStyle = ps === 'active' ? (w.assistOn ? '#8affc1' : '#9cd0ff') : ps === 'ready' ? '#ffe08a' : '#7f8da3'
     ctx.fillText(label, cw / 2, 112)

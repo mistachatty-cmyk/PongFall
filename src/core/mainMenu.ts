@@ -17,7 +17,7 @@ const css = `
 .pf-menu button.pf-play{font-size:22px;padding:12px 56px;margin-top:8px;border-color:#ffe08a;color:#fff2c4}
 .pf-menu .pf-blurb{min-height:1.3em;opacity:.8;text-shadow:0 0 6px #000}
 .pf-menu .pf-foot{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.15em;opacity:.65;text-shadow:0 0 6px #000}
-.pf-menu .pf-foot a{color:inherit;margin:0 8px}
+.pf-menu .pf-foot a{color:inherit;margin:0 4px;display:inline-block;padding:7px 4px}
 .pf-menu button[disabled]{opacity:.45;cursor:default}
 .pf-menu.go{opacity:0;pointer-events:none}.pf-menu.go canvas{transform:scale(3.2)}.pf-menu.go .pf-panel{opacity:0;transform:scale(.9)}
 `

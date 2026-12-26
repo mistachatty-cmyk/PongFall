@@ -47,3 +47,7 @@ Query params: `?mode=classic|timed|solo-fall|sandbox&diff=chill|casual|sharp|rel
 3. Sandbox mode tools (spawn, sliders, presets, rewind).
 4. LOK: sign-in (616's `lok-client` pattern, `LokServices` Supabase), `pongfall_runs` tables, `pongfall-submit` replay verifier, `server_only` earn rules paid only by verified runs, leaderboards (SQL is written for the owner to apply; never touch the live project unasked).
 5. Embed: postMessage protocol, gsix.online arcade return trip (`?arcade=/games/pongfall`), Vercel deploy, lore/updates exports.
+
+<!-- LOK-BEACON:START (managed by scripts/add-beacon.mjs in Lok-EcoSystsem) -->
+**Beacon first (Eric, 2026-12-26, every AI):** before starting work, read `docs/BEACON.md` and make sure there is a place to write notes. If either is missing, set it up from [the template](https://github.com/mistachatty-cmyk/Lok-EcoSystsem/blob/main/docs/templates/BEACON.md) first; it is one short file. When you finish, update the card if something moved and leave a short handoff: done, not checked, open. **Bypass:** skip the setup when Eric says "skip setup", when something live is broken, or when your tool can't write files; do the work and leave one line saying it was skipped and why. Never put Eric's exact words, personal details about anyone, codes, passwords or private links in a repo or a card. Deployment approval and the usage guard still rule. Details: [LOKMESH.md](https://github.com/mistachatty-cmyk/Lok-EcoSystsem/blob/main/docs/LOKMESH.md).
+<!-- LOK-BEACON:END -->
